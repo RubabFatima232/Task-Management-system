@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Task Manager — Project Report</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Fraunces:ital,wght@0,300;0,700;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0f0e0d;
+  --paper:#f5f2ec;
+  --paper2:#ede9e1;
+  --accent:#c0392b;
+  --accent2:#e67e22;
+  --green:#27ae60;
+  --blue:#2980b9;
+  --border:#c8c0b0;
+  --mono:'IBM Plex Mono',monospace;
+  --serif:'Fraunces',serif;
+  --sans:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.7}
+
+/* ── Page layout ── */
+.page{max-width:860px;margin:0 auto;padding:3rem 1.5rem 6rem}
+
+/* ── Cover ── */
+.cover{text-align:center;padding:4rem 0 3rem;border-bottom:2px solid var(--ink);margin-bottom:3rem;position:relative}
+.cover::before{content:'REPORT';position:absolute;top:1.5rem;left:0;font-family:var(--mono);font-size:.65rem;letter-spacing:.2em;color:var(--border)}
+.cover-tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;color:var(--accent);text-transform:uppercase;margin-bottom:1rem}
+.cover h1{font-family:var(--serif);font-size:3rem;font-weight:700;line-height:1.1;margin-bottom:.75rem}
+.cover h1 em{font-style:italic;color:var(--accent)}
+.cover-sub{font-family:var(--sans);font-weight:300;font-size:1rem;color:#555;max-width:480px;margin:0 auto 2rem}
+.cover-meta{display:flex;justify-content:center;gap:2.5rem;font-family:var(--mono);font-size:.72rem;color:#777}
+.cover-meta span b{color:var(--ink);display:block;font-size:.85rem}
+
+
+
+/* ── TOC ── */
+.toc{background:var(--paper2);border:1px solid var(--border);border-radius:4px;padding:1.75rem 2rem;margin-bottom:3rem}
+.toc h3{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.toc ol{padding-left:1.2rem}
+.toc li{margin-bottom:.35rem}
+.toc a{color:var(--ink);text-decoration:none;font-size:.9rem;border-bottom:1px dashed var(--border);transition:color .15s}
+.toc a:hover{color:var(--accent)}
+
+/* ── Sections ── */
+.section{margin-bottom:3.5rem}
+.section-label{font-family:var(--mono);font-size:.65rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;margin-bottom:.5rem}
+.section h2{font-family:var(--serif);font-size:1.9rem;font-weight:700;line-height:1.2;margin-bottom:1.25rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+.section h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin:1.75rem 0 .6rem;color:var(--ink)}
+.section p{margin-bottom:.9rem;color:#2a2a2a}
+
+/* ── Code blocks ── */
+.code-block{background:#1a1814;border-radius:6px;overflow:hidden;margin:1.25rem 0;font-size:.78rem}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:.55rem 1rem;background:#111;border-bottom:1px solid #333}
+.code-filename{font-family:var(--mono);color:#aaa;font-size:.7rem}
+.code-lang{font-family:var(--mono);font-size:.65rem;color:#666;background:#222;padding:.15rem .5rem;border-radius:3px}
+pre{padding:1.25rem 1.2rem;overflow-x:auto;line-height:1.65}
+code{font-family:var(--mono);color:#e8e0d0}
+.c-kw{color:#e06c75}
+.c-fn{color:#61afef}
+.c-str{color:#98c379}
+.c-cmt{color:#5c6370;font-style:italic}
+.c-num{color:#d19a66}
+.c-var{color:#e5c07b}
+.c-prop{color:#56b6c2}
+
+/* ── Submission Section ── */
+
+.submission-section{
+  margin-top:5rem;
+  margin-bottom:2rem;
+}
+
+.submission-line{
+  width:100%;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--border),transparent);
+  margin-bottom:2.5rem;
+}
+
+.submission-card{
+  background:linear-gradient(135deg,#111,#232323);
+  border-radius:18px;
+  padding:2.3rem 2rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:
+    0 15px 35px rgba(0,0,0,.15),
+    inset 0 1px 0 rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.06);
+}
+
+.submission-card::before{
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:linear-gradient(
+    90deg,
+    var(--accent),
+    var(--accent2),
+    var(--blue)
+  );
+}
+
+.submission-badge{
+  display:inline-block;
+  padding:.45rem .9rem;
+  border-radius:50px;
+  background:rgba(255,255,255,.08);
+  color:#ddd;
+  font-family:var(--mono);
+  font-size:.68rem;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  margin-bottom:1.2rem;
+}
+
+.submission-title{
+  font-family:var(--mono);
+  font-size:.78rem;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#aaa;
+  margin-bottom:.8rem;
+}
+
+.submission-name{
+  font-family:var(--serif);
+  font-size:2.3rem;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:.7rem;
+  line-height:1.1;
+}
+
+.submission-email{
+  font-family:var(--mono);
+  font-size:.92rem;
+  color:#f1c40f;
+  margin-bottom:1.4rem;
+  word-break:break-word;
+}
+
+.submission-note{
+  color:#bbb;
+  font-size:.9rem;
+  line-height:1.7;
+}
+
+/* ── Flow diagram ── */
+.flow{display:flex;flex-direction:column;gap:0;margin:1.5rem 0}
+.flow-step{display:flex;align-items:stretch;gap:0}
+.flow-num{width:36px;flex-shrink:0;display:flex;flex-direction:column;align-items:center}
+.flow-circle{width:36px;height:36px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.8rem;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;z-index:1}
+.flow-line{flex:1;width:2px;background:var(--border);margin:0 auto}
+.flow-body{flex:1;padding:.5rem 0 1.5rem 1.25rem}
+.flow-title{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--ink);margin-bottom:.3rem}
+.flow-desc{font-size:.88rem;color:#444;line-height:1.6}
+.flow-tag{display:inline-block;font-family:var(--mono);font-size:.65rem;padding:.1rem .45rem;border-radius:3px;margin-left:.5rem;vertical-align:middle}
+.tag-get{background:#d4edda;color:#155724}
+.tag-post{background:#d1ecf1;color:#0c5460}
+.tag-put{background:#fff3cd;color:#856404}
+.tag-del{background:#f8d7da;color:#721c24}
+
+/* ── Two-col grid ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.25rem 0}
+@media(max-width:580px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--paper2);border:1px solid var(--border);border-radius:6px;padding:1.1rem 1.25rem}
+.card-title{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:.6rem}
+.card p,.card li{font-size:.85rem;color:#333;line-height:1.6}
+.card ul{padding-left:1.1rem}
+.card li{margin-bottom:.2rem}
+
+/* ── API table ── */
+.api-table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-size:.83rem}
+.api-table th{background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;padding:.6rem .85rem;text-align:left}
+.api-table td{padding:.65rem .85rem;border-bottom:1px solid var(--border);vertical-align:top}
+.api-table tr:hover td{background:var(--paper2)}
+.method{font-family:var(--mono);font-size:.72rem;font-weight:600;padding:.15rem .45rem;border-radius:3px}
+
+/* ── Callout boxes ── */
+.callout{border-left:3px solid;padding:.9rem 1.1rem;margin:1.25rem 0;border-radius:0 4px 4px 0;font-size:.88rem}
+.callout-info{border-color:var(--blue);background:#ebf5fb}
+.callout-warn{border-color:var(--accent2);background:#fef9e7}
+.callout-success{border-color:var(--green);background:#eafaf1}
+.callout strong{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:.3rem}
+
+/* ── Inline code ── */
+ic{font-family:var(--mono);font-size:.82em;background:#e8e0d4;padding:.1em .35em;border-radius:3px;color:#c0392b}
+
+/* ── Footer ── */
+.report-footer{text-align:center;padding:2rem 0 0;border-top:1px solid var(--border);font-family:var(--mono);font-size:.7rem;color:#999;margin-top:4rem}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-tag">Technical Report · Full-Stack Web Development</div>
+  <h1>Task Manager<br/><em>Project Report</em></h1>
+  <p class="cover-sub">A complete explanation of how frontend and backend connect in the Task Manager application</p>
+  <div class="cover-meta">
+    <span><b>Frontend</b>HTML · CSS · JS</span>
+    <span><b>Backend</b>Node.js · Express</span>
+    <span><b>Storage</b>In-Memory Array</span>
+    <span><b>Port</b>5000</span>
+  </div>
+</div>
+
+
+
+<!-- TOC -->
+<div class="toc">
+  <h3>Contents</h3>
+  <ol>
+    <li><a href="#s1">Project Architecture Overview</a></li>
+    <li><a href="#s2">How the Files Are Connected</a></li>
+    <li><a href="#s3">How Frontend Sends Requests (fetch)</a></li>
+    <li><a href="#s4">How Backend Processes Requests (Express)</a></li>
+    <li><a href="#s5">Complete Data Flow — Step by Step</a></li>
+    <li><a href="#s6">All API Endpoints Explained</a></li>
+    <li><a href="#s7">State Management & UI Updates</a></li>
+    <li><a href="#s8">CORS — Why It Exists</a></li>
+    <li><a href="#s9">Error Handling</a></li>
+    <li><a href="#s10">Key Takeaways</a></li>
+  </ol>
+</div>
+
+
+<!-- SECTION 1 -->
+<div class="section" id="s1">
+  <div class="section-label">Section 01</div>
+  <h2>Project Architecture Overview</h2>
+  <p>Task Manager is split into two completely separate programs that talk to each other over the network. Think of it like a restaurant — the <strong>frontend</strong> is the dining area (what customers see), and the <strong>backend</strong> is the kitchen (where the actual work happens).</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Frontend (Browser)</div>
+      <ul>
+        <li><ic>index.html</ic> — the page structure</li>
+        <li><ic>style.css</ic> — visual design</li>
+        <li><ic>script.js</ic> — all the logic &amp; API calls</li>
+        <li>Runs in the user's browser</li>
+        <li>Cannot store data permanently</li>
+        <li>Talks to backend via <ic>fetch()</ic></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">Backend (Server)</div>
+      <ul>
+        <li><ic>server.js</ic> — the entire server</li>
+        <li>Runs with Node.js on port 5000</li>
+        <li>Stores tasks in a JS array</li>
+        <li>Listens for HTTP requests</li>
+        <li>Sends back JSON responses</li>
+        <li>Handles all data operations</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-info">
+    <strong>Key Concept</strong>
+    These two parts never share code or memory. The only way they communicate is through <strong>HTTP requests</strong> — the same protocol your browser uses to load websites. Your <ic>script.js</ic> sends requests; your <ic>server.js</ic> receives and replies to them.
+  </div>
+</div>
+
+
+<!-- SECTION 2 -->
+<div class="section" id="s2">
+  <div class="section-label">Section 02</div>
+  <h2>How the Files Are Connected</h2>
+  <p>There is no direct import or link between <ic>server.js</ic> and <ic>script.js</ic>. They are connected only by a URL address. Here is exactly how each file relates to the others:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — Line 1</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-cmt">// This one line is the entire connection point.</span>
+<span class="c-kw">const</span> <span class="c-var">API_BASE_URL</span> = <span class="c-str">'http://localhost:5000/api'</span>;</code></pre>
+  </div>
+
+  <p>Every single <ic>fetch()</ic> call in <ic>script.js</ic> uses this URL. This tells the browser: <em>"Send my request to the program running on this computer, port 5000."</em> On the other side, <ic>server.js</ic> has:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — Line 5</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-var">PORT</span> = <span class="c-num">5000</span>;
+<span class="c-var">app</span>.<span class="c-fn">listen</span>(<span class="c-var">PORT</span>, () => {
+  console.<span class="c-fn">log</span>(<span class="c-str">`Task Manager Backend running on http://localhost:${PORT}`</span>);
+});</code></pre>
+  </div>
+
+  <p>So the frontend says <em>"I'm sending to port 5000"</em>, and the backend says <em>"I'm listening on port 5000."</em> That matching port number is the bridge between your two files.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">index.html connects to…</div>
+      <ul>
+        <li><ic>style.css</ic> via <ic>&lt;link&gt;</ic> tag</li>
+        <li><ic>script.js</ic> via <ic>&lt;script&gt;</ic> tag at bottom</li>
+        <li>Both load automatically in the browser</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">script.js connects to…</div>
+      <ul>
+        <li><ic>server.js</ic> via HTTP fetch calls</li>
+        <li>Uses <ic>API_BASE_URL</ic> as the address</li>
+        <li>Gets back JSON data in response</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 3 -->
+<div class="section" id="s3">
+  <div class="section-label">Section 03</div>
+  <h2>How Frontend Sends Requests</h2>
+  <p><ic>script.js</ic> uses the browser's built-in <ic>fetch()</ic> function to send HTTP requests. Every API function follows the exact same pattern. Let's read your actual code:</p>
+
+  <h3>Pattern 1 — GET Request (Reading data)</h3>
+  <p>Used in <ic>fetchTasks()</ic>. Fetching doesn't need a body — you just ask and receive.</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — fetchTasks()</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">async function</span> <span class="c-fn">fetchTasks</span>() {
+  <span class="c-cmt">// 'await' pauses here until server replies</span>
+  <span class="c-kw">const</span> <span class="c-var">response</span> = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">`${API_BASE_URL}/tasks`</span>);
+  <span class="c-cmt">//                                  ↑ becomes: http://localhost:5000/api/tasks</span>
+
+  <span class="c-kw">const</span> <span class="c-var">result</span> = <span class="c-kw">await</span> <span class="c-var">response</span>.<span class="c-fn">json</span>();
+  <span class="c-cmt">// result = { success: true, data: [...tasks] }</span>
+
+  <span class="c-kw">if</span> (<span class="c-var">result</span>.<span class="c-prop">success</span>) {
+    <span class="c-var">allTasks</span> = <span class="c-var">result</span>.<span class="c-prop">data</span>; <span class="c-cmt">// save to memory</span>
+  }
+  <span class="c-fn">renderTasks</span>(); <span class="c-cmt">// update what user sees</span>
+}</code></pre>
+  </div>
+
+  <h3>Pattern 2 — POST Request (Sending data)</h3>
+  <p>Used in <ic>handleAddTask()</ic>. You must include <ic>method</ic>, <ic>headers</ic>, and <ic>body</ic>.</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — handleAddTask()</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-var">response</span> = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">`${API_BASE_URL}/tasks`</span>, {
+  <span class="c-prop">method</span>: <span class="c-str">'POST'</span>,           <span class="c-cmt">// tell server: "I want to CREATE"</span>
+  <span class="c-prop">headers</span>: {
+    <span class="c-str">'Content-Type'</span>: <span class="c-str">'application/json'</span>  <span class="c-cmt">// tell server: "data is JSON"</span>
+  },
+  <span class="c-prop">body</span>: <span class="c-var">JSON</span>.<span class="c-fn">stringify</span>({   <span class="c-cmt">// convert JS object → text for sending</span>
+    title,
+    description: <span class="c-str">''</span>
+  })
+});</code></pre>
+  </div>
+
+  <h3>Pattern 3 — PUT Request (Updating data)</h3>
+  <p>Used in <ic>toggleTask()</ic>. Same as POST but with <ic>PUT</ic> method and the task ID in the URL.</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — toggleTask(taskId)</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-var">response</span> = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">`${API_BASE_URL}/tasks/<span class="c-num">${taskId}</span>`</span>, {
+  <span class="c-cmt">//                                           ↑ e.g. /api/tasks/3</span>
+  <span class="c-prop">method</span>: <span class="c-str">'PUT'</span>,
+  <span class="c-prop">headers</span>: { <span class="c-str">'Content-Type'</span>: <span class="c-str">'application/json'</span> },
+  <span class="c-prop">body</span>: <span class="c-var">JSON</span>.<span class="c-fn">stringify</span>({
+    completed: !<span class="c-var">task</span>.<span class="c-prop">completed</span>  <span class="c-cmt">// flip true/false</span>
+  })
+});</code></pre>
+  </div>
+
+  <h3>Pattern 4 — DELETE Request (Removing data)</h3>
+  <p>Used in <ic>deleteTask()</ic>. No body needed — the ID in the URL is enough.</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — deleteTask(taskId)</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-var">response</span> = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(<span class="c-str">`${API_BASE_URL}/tasks/<span class="c-num">${taskId}</span>`</span>, {
+  <span class="c-prop">method</span>: <span class="c-str">'DELETE'</span>   <span class="c-cmt">// no body needed</span>
+});</code></pre>
+  </div>
+
+  <div class="callout callout-warn">
+    <strong>Why async/await?</strong>
+    Network requests take time — milliseconds to seconds. If JavaScript waited for every request, your page would freeze. <ic>async/await</ic> tells JavaScript: "Start this request, then go do other things, come back when it's done." The <ic>await</ic> keyword is what actually pauses and waits for the server's reply.
+  </div>
+</div>
+
+
+<!-- SECTION 4 -->
+<div class="section" id="s4">
+  <div class="section-label">Section 04</div>
+  <h2>How Backend Processes Requests</h2>
+  <p>When a request arrives at port 5000, Express reads the URL and HTTP method, then runs the matching function. Your <ic>server.js</ic> has a route handler for every possible action.</p>
+
+  <h3>How Express Routes Work</h3>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — Route structure</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-cmt">// app.METHOD(URL_PATH, handlerFunction)</span>
+
+<span class="c-var">app</span>.<span class="c-fn">get</span>(<span class="c-str">'/api/tasks'</span>, (<span class="c-var">req</span>, <span class="c-var">res</span>) => {    <span class="c-cmt">// ← GET all tasks</span>
+  <span class="c-fn">sendSuccess</span>(<span class="c-var">res</span>, tasks);
+});
+
+<span class="c-var">app</span>.<span class="c-fn">post</span>(<span class="c-str">'/api/tasks'</span>, (<span class="c-var">req</span>, <span class="c-var">res</span>) => {   <span class="c-cmt">// ← POST create task</span>
+  <span class="c-kw">const</span> { title, description } = <span class="c-var">req</span>.<span class="c-prop">body</span>; <span class="c-cmt">// read sent data</span>
+  <span class="c-kw">const</span> <span class="c-var">newTask</span> = <span class="c-fn">createTask</span>(title, description);
+  tasks.<span class="c-fn">push</span>(<span class="c-var">newTask</span>);                     <span class="c-cmt">// save to array</span>
+  <span class="c-fn">sendSuccess</span>(<span class="c-var">res</span>, <span class="c-var">newTask</span>, <span class="c-num">201</span>);          <span class="c-cmt">// reply with new task</span>
+});</code></pre>
+  </div>
+
+  <h3>How a Task Object is Created</h3>
+  <p>Every new task goes through <ic>createTask()</ic> which builds a consistent object with an auto-incrementing ID:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — createTask() function</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-fn">createTask</span> = (title, description = <span class="c-str">''</span>) => {
+  <span class="c-kw">return</span> {
+    id:          <span class="c-fn">generateTaskId</span>(),          <span class="c-cmt">// 1, 2, 3, 4…</span>
+    title:       title.<span class="c-fn">trim</span>(),
+    description: description.<span class="c-fn">trim</span>(),
+    completed:   <span class="c-kw">false</span>,                      <span class="c-cmt">// always starts false</span>
+    createdAt:   <span class="c-kw">new</span> <span class="c-fn">Date</span>().<span class="c-fn">toISOString</span>()   <span class="c-cmt">// timestamp</span>
+  };
+};</code></pre>
+  </div>
+
+  <h3>How Responses Are Sent Back</h3>
+  <p>All responses use two helper functions that ensure every reply looks identical — making it easy for the frontend to handle them:</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — Response helpers</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-cmt">// Success → { success: true, data: ... }</span>
+<span class="c-kw">const</span> <span class="c-fn">sendSuccess</span> = (<span class="c-var">res</span>, <span class="c-var">data</span>, statusCode = <span class="c-num">200</span>) => {
+  <span class="c-var">res</span>.<span class="c-fn">status</span>(statusCode).<span class="c-fn">json</span>({ success: <span class="c-kw">true</span>, data });
+};
+
+<span class="c-cmt">// Error → { success: false, error: "message" }</span>
+<span class="c-kw">const</span> <span class="c-fn">sendError</span> = (<span class="c-var">res</span>, <span class="c-var">message</span>, statusCode = <span class="c-num">400</span>) => {
+  <span class="c-var">res</span>.<span class="c-fn">status</span>(statusCode).<span class="c-fn">json</span>({ success: <span class="c-kw">false</span>, error: message });
+};</code></pre>
+  </div>
+
+  <div class="callout callout-success">
+    <strong>Why this matters</strong>
+    Because every response has the same shape (<ic>success</ic> + <ic>data</ic> or <ic>error</ic>), your frontend always knows exactly how to read it: <ic>if (result.success)</ic>. No guessing, no inconsistency.
+  </div>
+</div>
+
+
+<!-- SECTION 5 -->
+<div class="section" id="s5">
+  <div class="section-label">Section 05</div>
+  <h2>Complete Data Flow — Step by Step</h2>
+  <p>Here is the exact journey of data when you type "Buy milk" and click <strong>Add Task</strong>:</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">1</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">User types "Buy milk" → clicks Add Task</div>
+        <div class="flow-desc"><ic>addTaskBtn</ic> has an event listener: <ic>addTaskBtn.addEventListener('click', handleAddTask)</ic>. Clicking fires <ic>handleAddTask()</ic>. It reads <ic>taskInput.value.trim()</ic> → gets "Buy milk". It checks it's not empty.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">2</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">Frontend sends POST request <span class="flow-tag tag-post">POST</span></div>
+        <div class="flow-desc">fetch() sends to <ic>http://localhost:5000/api/tasks</ic> with method POST and body: <ic>{ "title": "Buy milk", "description": "" }</ic>. The button shows "⏳ Adding..." and gets disabled to prevent double-clicks.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">3</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">Express receives the request</div>
+        <div class="flow-desc">The <ic>app.post('/api/tasks', ...)</ic> handler in <ic>server.js</ic> fires. It reads <ic>req.body.title</ic> → "Buy milk". It calls <ic>validateTaskInput()</ic> — passes. It calls <ic>createTask("Buy milk")</ic>.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">4</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">Task is saved in server memory</div>
+        <div class="flow-desc">The new task object is created: <ic>{ id: 1, title: "Buy milk", completed: false, createdAt: "..." }</ic>. It's pushed into the <ic>tasks</ic> array. This array lives in the server's RAM — it resets when you restart the server.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">5</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">Backend sends JSON response</div>
+        <div class="flow-desc"><ic>sendSuccess(res, newTask, 201)</ic> sends back: <ic>{ "success": true, "data": { "id": 1, "title": "Buy milk", ... } }</ic>. Status code 201 means "Created successfully".</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">6</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">Frontend receives and parses the response</div>
+        <div class="flow-desc"><ic>await response.json()</ic> converts the JSON text back into a JavaScript object. The code checks <ic>if (result.success && result.data)</ic> — true! It runs <ic>allTasks.push(result.data)</ic> to add the task to local memory.</div>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num"><div class="flow-circle">7</div><div class="flow-line"></div></div>
+      <div class="flow-body">
+        <div class="flow-title">UI updates — user sees the task instantly</div>
+        <div class="flow-desc"><ic>renderTasks()</ic> is called. It reads <ic>allTasks</ic>, generates HTML for each task, and sets <ic>taskList.innerHTML</ic>. The input field is cleared. "✅ Task added successfully!" appears. Button re-enables.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 6 -->
+<div class="section" id="s6">
+  <div class="section-label">Section 06</div>
+  <h2>All API Endpoints Explained</h2>
+  <p>Your <ic>server.js</ic> defines 6 routes. Here is what each one does, what the frontend sends, and what comes back:</p>
+
+  <table class="api-table">
+    <thead>
+      <tr><th>Method</th><th>URL</th><th>What it does</th><th>Frontend function</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="method tag-get">GET</span></td>
+        <td><ic>/api/tasks</ic></td>
+        <td>Returns all tasks in the array</td>
+        <td><ic>fetchTasks()</ic></td>
+      </tr>
+      <tr>
+        <td><span class="method tag-get">GET</span></td>
+        <td><ic>/api/tasks/:id</ic></td>
+        <td>Returns one specific task by ID</td>
+        <td>Not directly used in UI</td>
+      </tr>
+      <tr>
+        <td><span class="method tag-post">POST</span></td>
+        <td><ic>/api/tasks</ic></td>
+        <td>Creates a new task, saves to array</td>
+        <td><ic>handleAddTask()</ic></td>
+      </tr>
+      <tr>
+        <td><span class="method tag-put">PUT</span></td>
+        <td><ic>/api/tasks/:id</ic></td>
+        <td>Updates title, description, or completed status</td>
+        <td><ic>toggleTask()</ic></td>
+      </tr>
+      <tr>
+        <td><span class="method tag-del">DELETE</span></td>
+        <td><ic>/api/tasks/:id</ic></td>
+        <td>Removes a task from the array permanently</td>
+        <td><ic>deleteTask()</ic>, <ic>clearCompleted()</ic></td>
+      </tr>
+      <tr>
+        <td><span class="method tag-get">GET</span></td>
+        <td><ic>/api/health</ic></td>
+        <td>Returns server status and task count</td>
+        <td>Used for debugging</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <strong>What is :id in the URL?</strong>
+    The colon means it's a variable. When you call <ic>/api/tasks/3</ic>, Express sets <ic>req.params.id = "3"</ic>. Your code then does <ic>parseInt(req.params.id)</ic> to convert "3" (text) to 3 (number), then finds the matching task with <ic>tasks.find(t => t.id === taskId)</ic>.
+  </div>
+</div>
+
+
+<!-- SECTION 7 -->
+<div class="section" id="s7">
+  <div class="section-label">Section 07</div>
+  <h2>State Management & UI Updates</h2>
+  <p>Your frontend keeps a local copy of all tasks in memory. This is what makes the UI feel instant — you don't have to reload the page after every action.</p>
+
+  <h3>The Three State Variables</h3>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — State</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">let</span> <span class="c-var">allTasks</span>      = [];      <span class="c-cmt">// master list of all tasks from server</span>
+<span class="c-kw">let</span> <span class="c-var">currentFilter</span> = <span class="c-str">'all'</span>;  <span class="c-cmt">// which filter is active (all/active/completed)</span>
+<span class="c-kw">let</span> <span class="c-var">isLoading</span>     = <span class="c-kw">false</span>;  <span class="c-cmt">// prevents duplicate API calls</span></code></pre>
+  </div>
+
+  <h3>How State Changes After Each Operation</h3>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">After GET (fetch all)</div>
+      <p><ic>allTasks = result.data</ic><br/>Replaces entire local list with server's list</p>
+    </div>
+    <div class="card">
+      <div class="card-title">After POST (add task)</div>
+      <p><ic>allTasks.push(result.data)</ic><br/>Appends new task to local list</p>
+    </div>
+    <div class="card">
+      <div class="card-title">After PUT (toggle task)</div>
+      <p><ic>allTasks[index] = result.data</ic><br/>Replaces old task with updated version</p>
+    </div>
+    <div class="card">
+      <div class="card-title">After DELETE</div>
+      <p><ic>allTasks = allTasks.filter(t => t.id !== taskId)</ic><br/>Removes task from local list</p>
+    </div>
+  </div>
+
+  <h3>How renderTasks() Updates the Screen</h3>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — renderTasks()</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">function</span> <span class="c-fn">renderTasks</span>() {
+  <span class="c-cmt">// 1. Filter based on active button</span>
+  <span class="c-kw">const</span> <span class="c-var">filteredTasks</span> = <span class="c-fn">getFilteredTasks</span>(); <span class="c-cmt">// all / active / completed</span>
+
+  <span class="c-cmt">// 2. Update the task counter text</span>
+  <span class="c-var">taskCount</span>.<span class="c-prop">textContent</span> = <span class="c-str">`Total: ${allTasks.length} | Completed: ${completedCount}`</span>;
+
+  <span class="c-cmt">// 3. Build HTML string for all tasks</span>
+  <span class="c-var">taskList</span>.<span class="c-prop">innerHTML</span> = filteredTasks.<span class="c-fn">map</span>(task => <span class="c-str">`
+    &lt;div class="task-item ${task.completed ? 'completed' : ''}"&gt;
+      &lt;input type="checkbox" onchange="toggleTask(${task.id})" /&gt;
+      &lt;span&gt;${escapeHtml(task.title)}&lt;/span&gt;
+      &lt;button onclick="deleteTask(${task.id})"&gt;Delete&lt;/button&gt;
+    &lt;/div&gt;
+  `</span>).<span class="c-fn">join</span>(<span class="c-str">''</span>);
+  <span class="c-cmt">// 4. The browser instantly shows the new HTML</span>
+}</code></pre>
+  </div>
+
+  <p>Every time <ic>renderTasks()</ic> runs, it completely replaces the task list HTML. This is simple and reliable — the UI always matches the <ic>allTasks</ic> array exactly.</p>
+</div>
+
+
+<!-- SECTION 8 -->
+<div class="section" id="s8">
+  <div class="section-label">Section 08</div>
+  <h2>CORS — Why It Exists</h2>
+  <p>CORS is one of the most confusing parts for beginners. Here is the simplest explanation:</p>
+
+  <div class="callout callout-warn">
+    <strong>The Problem</strong>
+    Browsers have a security rule: a webpage can only talk to the same domain it was loaded from. Your <ic>index.html</ic> runs from a file or localhost, but tries to call <ic>localhost:5000</ic> — a different "origin." The browser blocks this by default.
+  </div>
+
+  <p>Your <ic>server.js</ic> solves this by telling the browser "I give permission to anyone to talk to me":</p>
+
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — CORS setup</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-var">corsOptions</span> = {
+  origin: <span class="c-str">'*'</span>,   <span class="c-cmt">// '*' means ALLOW ALL origins (fine for development)</span>
+  methods: [<span class="c-str">'GET'</span>, <span class="c-str">'POST'</span>, <span class="c-str">'PUT'</span>, <span class="c-str">'DELETE'</span>, <span class="c-str">'OPTIONS'</span>],
+  allowedHeaders: [<span class="c-str">'Content-Type'</span>, <span class="c-str">'Authorization'</span>]
+};
+
+<span class="c-var">app</span>.<span class="c-fn">use</span>(<span class="c-fn">cors</span>(<span class="c-var">corsOptions</span>)); <span class="c-cmt">// must be BEFORE all routes</span>
+<span class="c-var">app</span>.<span class="c-fn">use</span>(<span class="c-fn">bodyParser</span>.<span class="c-fn">json</span>()); <span class="c-cmt">// must be BEFORE all routes</span></code></pre>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Without CORS</div>
+      <ul>
+        <li>Browser blocks all fetch() calls</li>
+        <li>Console shows: "No Access-Control-Allow-Origin header"</li>
+        <li>Nothing works even if backend is running</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">With CORS enabled</div>
+      <ul>
+        <li>Browser allows cross-origin requests</li>
+        <li>fetch() calls reach the backend</li>
+        <li>Responses return to frontend successfully</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 9 -->
+<div class="section" id="s9">
+  <div class="section-label">Section 09</div>
+  <h2>Error Handling</h2>
+  <p>Your project handles errors at every level. Here is where each type of error is caught:</p>
+
+  <h3>Frontend Error Handling (script.js)</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">script.js — try/catch pattern</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">try</span> {
+  <span class="c-kw">const</span> <span class="c-var">response</span> = <span class="c-kw">await</span> <span class="c-fn">fetch</span>(...);
+
+  <span class="c-kw">if</span> (!<span class="c-var">response</span>.<span class="c-prop">ok</span>) {           <span class="c-cmt">// HTTP 400, 404, 500 etc.</span>
+    <span class="c-kw">throw new</span> <span class="c-fn">Error</span>(<span class="c-str">`HTTP ${response.status}`</span>);
+  }
+
+  <span class="c-kw">const</span> <span class="c-var">result</span> = <span class="c-kw">await</span> <span class="c-var">response</span>.<span class="c-fn">json</span>();
+
+  <span class="c-kw">if</span> (!<span class="c-var">result</span>.<span class="c-prop">success</span>) {        <span class="c-cmt">// API returned { success: false }</span>
+    <span class="c-kw">throw new</span> <span class="c-fn">Error</span>(<span class="c-var">result</span>.<span class="c-prop">error</span>);
+  }
+
+} <span class="c-kw">catch</span> (error) {
+  <span class="c-cmt">// Network down → "Failed to fetch"</span>
+  <span class="c-kw">if</span> (error.<span class="c-prop">message</span>.<span class="c-fn">includes</span>(<span class="c-str">'Failed to fetch'</span>)) {
+    <span class="c-fn">showMessage</span>(<span class="c-str">'❌ Cannot connect to backend. Is it running on port 5000?'</span>, <span class="c-str">'error'</span>);
+  } <span class="c-kw">else</span> {
+    <span class="c-fn">showMessage</span>(<span class="c-str">`❌ Error: ${error.message}`</span>, <span class="c-str">'error'</span>);
+  }
+} <span class="c-kw">finally</span> {
+  <span class="c-cmt">// This ALWAYS runs — re-enable buttons even if request failed</span>
+  isLoading = <span class="c-kw">false</span>;
+  addTaskBtn.disabled = <span class="c-kw">false</span>;
+}</code></pre>
+  </div>
+
+  <h3>Backend Validation (server.js)</h3>
+  <div class="code-block">
+    <div class="code-header"><span class="code-filename">server.js — validateTaskInput()</span><span class="code-lang">JS</span></div>
+    <pre><code><span class="c-kw">const</span> <span class="c-fn">validateTaskInput</span> = (data) => {
+  <span class="c-kw">if</span> (!data.title || <span class="c-kw">typeof</span> data.title !== <span class="c-str">'string'</span>) {
+    <span class="c-kw">return</span> { valid: <span class="c-kw">false</span>, error: <span class="c-str">'Title is required and must be a string'</span> };
+  }
+  <span class="c-kw">if</span> (data.title.<span class="c-fn">trim</span>().<span class="c-prop">length</span> === <span class="c-num">0</span>) {
+    <span class="c-kw">return</span> { valid: <span class="c-kw">false</span>, error: <span class="c-str">'Title cannot be empty'</span> };
+  }
+  <span class="c-kw">return</span> { valid: <span class="c-kw">true</span> };
+};</code></pre>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">3 Types of Errors Handled</div>
+      <ul>
+        <li><strong>Network error</strong> — backend not running → "Cannot connect"</li>
+        <li><strong>HTTP error</strong> — bad status code → throw with status</li>
+        <li><strong>API error</strong> — <ic>success: false</ic> → show error message</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">finally block — always runs</div>
+      <p>Whether request succeeds or fails, <ic>finally</ic> always re-enables buttons and resets <ic>isLoading = false</ic>. This prevents the UI from getting permanently stuck.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- SECTION 10 -->
+<div class="section" id="s10">
+  <div class="section-label">Section 10</div>
+  <h2>Key Takeaways</h2>
+  <p>Here is everything your project demonstrates, summarised for quick reference:</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">The Connection Bridge</div>
+      <ul>
+        <li><ic>API_BASE_URL</ic> = the address</li>
+        <li><ic>PORT 5000</ic> = where server listens</li>
+        <li><ic>fetch()</ic> = how requests are sent</li>
+        <li><ic>app.get/post/put/delete()</ic> = how they're received</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">The Data Format</div>
+      <ul>
+        <li>All data travels as <strong>JSON text</strong></li>
+        <li><ic>JSON.stringify()</ic> — JS object → text (sending)</li>
+        <li><ic>response.json()</ic> — text → JS object (receiving)</li>
+        <li>Every response: <ic>{ success, data/error }</ic></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">State Management</div>
+      <ul>
+        <li><ic>allTasks[]</ic> = frontend's local copy</li>
+        <li>Update state → then call <ic>renderTasks()</ic></li>
+        <li>Filters work on local copy (no extra API calls)</li>
+        <li><ic>isLoading</ic> prevents duplicate requests</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-title">HTTP Methods Map To Actions</div>
+      <ul>
+        <li><ic>GET</ic> → Read / Load data</li>
+        <li><ic>POST</ic> → Create new item</li>
+        <li><ic>PUT</ic> → Update existing item</li>
+        <li><ic>DELETE</ic> → Remove item</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="callout callout-success">
+    <strong>The Golden Rule of This Project</strong>
+    Frontend and backend never share code. They only share a contract: "I will send JSON to this URL, and you will reply with JSON in this format." That contract — defined by your API routes and fetch() calls — is what makes the entire application work.
+  </div>
+</div>
+
+
+
+</div> <!-- END OF SECTION 10 -->
+
+
+<div class="submission-section">
+  <div class="submission-line"></div>
+
+  <div class="submission-card">
+    <div class="submission-badge">Internship Task Submission</div>
+
+    <h3 class="submission-title">
+      Task Submitted By
+    </h3>
+
+    <div class="submission-name">
+      Rubab Fatima
+    </div>
+
+    <div class="submission-email">
+      ✉ rabiawan938@gmail.com
+    </div>
+
+    <div class="submission-note">
+      Full Stack Development Internship — Task Manager Project Report
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="report-footer">
+  Task Manager · Project Report · Generated May 2, 2026 · Node.js + Express + Vanilla JS
+</div>
+
+
+</div>
+</body>
+</html>

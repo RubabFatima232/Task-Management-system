@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>📋 Task Manager</h1>
+      <p class="subtitle">Keep track of your daily tasks</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      
+      <!-- Add Task Section -->
+      <section class="task-input-section">
+        <div class="input-group">
+          <input 
+            type="text" 
+            id="taskInput" 
+            class="task-input" 
+            placeholder="Enter a new task..." 
+            autocomplete="off"
+          >
+          <button id="addTaskBtn" class="btn btn-add">Add Task</button>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+          <button id="loadTasksBtn" class="btn btn-secondary">Load Tasks</button>
+          <button id="clearCompletedBtn" class="btn btn-secondary">Clear Completed</button>
+        </div>
+
+        <!-- Status Message -->
+        <div id="statusMessage" class="status-message"></div>
+      </section>
+
+      <!-- Task List Section -->
+      <section class="task-list-section">
+        <h2>Your Tasks</h2>
+        
+        <!-- Filter Buttons -->
+        <div class="filter-buttons">
+          <button id="filterAll" class="filter-btn active">All</button>
+          <button id="filterActive" class="filter-btn">Active</button>
+          <button id="filterCompleted" class="filter-btn">Completed</button>
+        </div>
+
+        <!-- Task Count -->
+        <div class="task-stats">
+          <p id="taskCount">Total: 0 | Completed: 0</p>
+        </div>
+
+        <!-- Tasks Display -->
+        <div id="taskList" class="task-list">
+          <p class="empty-message">No tasks yet. Add one to get started!</p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 Task Manager | Built with vanilla JavaScript</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
